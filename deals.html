@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Local Deal Hunter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.3.0/fonts/remixicon.css"
+    rel="stylesheet"/>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">
+<i class="ri-shopping-basket-2-fill"></i>
+<span>Local Deal Hunter</span>
+</div>
+
+<nav>
+
+<a href="#">Home</a>
+<a href="#products">Deals</a>
+<a href="#about">About</a>
+<a href="#contact">Contact</a>
+
+<button id="themeBtn">🌙</button>
+<button id="resetBtn">Reset</button>
+
+</nav>
+</header>
+
+<section class="hero hidden">
+
+<div class="hero-text">
+
+<h1>Save Money.<br>Reduce Food Waste.</h1>
+
+<p>
+Discover discounted fresh food from nearby grocery stores,
+bakeries and restaurants before it goes to waste.
+</p>
+
+<a href="#products" class="btn">
+Explore Deals
+</a>
+
+</div>
+
+<div class="hero-image">
+
+<img src="pexels-muhamad-guruh-budi-hartono-430167744-37321079.jpg" alt="Vegetables">
+
+</div>
+
+</section>
+<section class="stats">
+
+    <div class="stat-box">
+        <h2 id="mealCount">0</h2>
+        <p>Meals Saved</p>
+    </div>
+
+    <div class="stat-box">
+        <h2 id="moneyCount">0</h2>
+        <p>Money Saved (₹)</p>
+    </div>
+
+    <div class="stat-box">
+        <h2 id="foodCount">0</h2>
+        <p>Kg Food Saved</p>
+    </div>
+
+    <div class="stat-box">
+        <h2 id="storeCount">0</h2>
+        <p>Partner Stores</p>
+    </div>
+
+</section>
+<section class="stores hidden">
+
+    <h2>🏪 Nearby Partner Stores</h2>
+
+    <div class="store-grid">
+
+        <div class="store-card">
+            <h3>Fresh Mart</h3>
+            <p>📍 1.2 km away</p>
+            <p>🔥 Up to 60% OFF</p>
+            <button>View Deals</button>
+        </div>
+
+        <div class="store-card">
+            <h3>Green Grocery</h3>
+            <p>📍 800 m away</p>
+            <p>🥦 Fresh Vegetables</p>
+            <button>View Deals</button>
+        </div>
+
+        <div class="store-card">
+            <h3>City Bakery</h3>
+            <p>📍 2.5 km away</p>
+            <p>🍞 50% OFF Bakery Items</p>
+            <button>View Deals</button>
+        </div>
+
+    </div>
+
+</section>
+<section class="location-section hidden">
+
+    <h2>📍 Find Deals Near You</h2>
+
+    <button id="locationBtn">Detect My Location</button>
+
+    <div id="locationResult">
+
+        Click the button to detect your location.
+
+    </div>
+
+</section>
+<section class="recommendation hidden">
+
+    <h2>🤖 AI Smart Deal Recommendation</h2>
+
+    <p>Select your preferred food category:</p>
+
+    <select id="categorySelect">
+
+        <option value="">-- Select Category --</option>
+        <option value="bread">Bread</option>
+        <option value="fruits">Fruits</option>
+        <option value="milk">Dairy</option>
+        <option value="vegetables">Vegetables</option>
+        <option value="cake">Bakery</option>
+
+    </select>
+
+    <button id="recommendBtn">
+        Get Recommendation
+    </button>
+
+    <div id="recommendationResult"></div>
+
+</section>
+<section class="contact-section hidden">
+
+    <h2>📩 Contact Us</h2>
+
+    <p>Have a question or want to partner with us? Send us a message!</p>
+
+    <form id="contactForm">
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Your Name"
+            required
+        >
+
+        <input
+            type="email"
+            id="email"
+            placeholder="Your Email"
+            required
+        >
+
+        <textarea
+            id="message"
+            placeholder="Your Message"
+            rows="5"
+            required
+        ></textarea>
+
+        <button type="submit">
+            Send Message
+        </button>
+
+    </form>
+
+</section>
+
+<section class="testimonials hidden">
+
+    <h2>⭐ What Our Users Say</h2>
+
+    <div class="testimonial-grid">
+
+        <div class="testimonial-card">
+
+            <p>
+                "I saved nearly ₹500 on groceries this week. The deals are amazing!"
+            </p>
+
+            <h4>- Priya S.</h4>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <p>
+                "This app helped me find fresh bakery products at half the price while reducing food waste."
+            </p>
+
+            <h4>- Arun K.</h4>
+
+        </div>
+
+        <div class="testimonial-card">
+
+            <p>
+                "As a local store owner, this platform helped us sell surplus food instead of throwing it away."
+            </p>
+
+            <h4>- Fresh Mart Store</h4>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section class="products hidden" id="products">
+
+<h2>Today's Best Deals</h2>
+
+<div class="search-box">
+    <input
+        type="text"
+        id="searchInput"
+        placeholder="🔍 Search for bread, fruits, vegetables..."
+    >
+</div>
+<div class="filter-buttons">
+
+    <button class="filter-btn active" data-filter="all">All</button>
+
+    <button class="filter-btn" data-filter="bread">Bread</button>
+
+    <button class="filter-btn" data-filter="fruits">Fruits</button>
+
+    <button class="filter-btn" data-filter="milk">Dairy</button>
+
+    <button class="filter-btn" data-filter="vegetables">Vegetables</button>
+
+    <button class="filter-btn" data-filter="cake">Bakery</button>
+
+</div>
+
+<div class="product-grid">
+
+<div class="card" data-name="bread">
+     <span class="favorite">♡</span>
+
+<img src="pexels-towfiqu-barbhuiya-3440682-12284683.jpg">
+
+<h3>Fresh Bread</h3>
+
+<p>50% OFF</p>
+
+<button>Claim Deal</button>
+
+</div>
+
+<div class="card" data-name="fruits">
+    <span class="favorite">♡</span>
+
+
+<img src="pexels-liane-ferreira-1033991071-33713285.jpg">
+<span class="favorite">♡</span>
+
+
+<h3>Mixed Fruits</h3>
+
+<p>40% OFF</p>
+
+<button>Claim Deal</button>
+
+</div>
+
+<div class="card" data-name="milk">
+     <span class="favorite">♡</span>
+
+<img src="pexels-robert-moutongoh-85162690-8923092.jpg" alt="Milk Pack">
+
+<h3>Milk Pack</h3>
+
+<p>30% OFF</p>
+
+<button>Claim Deal</button>
+
+</div>
+
+<div class="card" data-name="vegetables">
+    <span class="favorite">♡</span>
+
+
+<img src="pexels-muhamad-guruh-budi-hartono-430167744-37321079.jpg" alt="Organic Vegetables">
+
+<h3>Organic Vegetables</h3>
+
+<p>60% OFF</p>
+
+<button>Claim Deal</button>
+
+</div>
+
+<div class="card" data-name="cake">
+    <span class="favorite">♡</span>
+
+
+<img src="pexels-jonathanborba-19870061.jpg" alt="Bakery Cake">
+
+<h3>Bakery Cake</h3>
+
+<p>45% OFF</p>
+
+<button>Claim Deal</button>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about" class="hidden">
+
+<h2>Why Local Deal Hunter?</h2>
+
+<p>
+
+Millions of kilograms of food are wasted every day.
+
+Our platform connects customers with local stores to
+purchase quality food at discounted prices before it expires.
+
+This saves money, helps businesses, and protects the environment.
+
+</p>
+
+</section>
+
+<footer id="contact" class="hidden">
+
+<p>
+
+Made for Code for Cloud Competition ❤️
+
+</p>
+
+</footer>
+<div id="popup" class="popup">
+
+    <div class="popup-content">
+
+        <h2>🎉 Deal Claimed!</h2>
+
+        <p>
+            Your discounted food item has been reserved successfully.
+        </p>
+
+        <button id="closePopup">OK</button>
+
+    </div>
+
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
